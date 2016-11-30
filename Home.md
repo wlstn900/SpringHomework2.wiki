@@ -24,7 +24,6 @@
 
 ## 2. 프로그램 구현 및 동작 순서에 따라서 실행되는 코드설명  
 **2.1 홈페이지에 접속한다 :**
-2.1 홈페이지에 접속한다:
 Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나타나게된다.
 각 목록별로 ${pageContext.request.contextPath}/url"로 지정해 놓았다
 
@@ -35,3 +34,4 @@ Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나�
 수강 신청하기 : ${pageContext.request.contextPath}/enrolment
 
 수강 신청 조회 메뉴 : ${pageContext.request.contextPath}/enrolmentSearch
+![![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image1.PNG)
