@@ -132,3 +132,50 @@ enrolment 메소드에서는 model 에 빈 객체를 생성해 저장하고 enro
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image15.PNG)
 
 다음과 같이 각 항목별 데이터를 입력하고 수강신청 버튼을 누르면 입력했던 내용들이 데이터 베이스로 넘어가게 되는데 그 과정을 살펴보면  수강 신청을 눌렀을 때 action=“${pageContext.request.contextPath}/doenrolment”(아래 화면)을 통해 Controller 의 RequestMapping(“/doenrolment”) 되있는 메소드의 작업이 수행되게 된다. 
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image16.PNG)
+
+그 메소드를 살펴보면
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image17.PNG)
+
+이 메소드 안에서의 일부 기능(검증 기능)은 이후에 설명하겠다.
+courseService객체의 insert메소드를 이용하여 데이터를 데이터베이스에 넣는 것을 볼 수 있다.
+insert 메소드를 살펴보면 
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image18.PNG)
+
+위와 같은 메소드가 있는데 Controller에서 매개변수로 받아온 course 객체를
+CourseDAO 클래스의 insert 메소드를 호출하면서 넣어준다. CourseDAO 클래스안의 insert 메소드를 보면
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image19.PNG)
+
+다음과 각 필드 (year,semester,subjectCode,subject,classification,grade) 의 값들을 course객체로부터 가져와 넣어주고 이 필드값을 데이터 베이스에 반영시키는 일을 한다.
+다음과 같은 과정을 통해서  실제도 데이터 베이스 상에 반영되는 모습을 보면 다음과 같다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image20.PNG)
+
+또한 데이터 베이스 상에 제대로 반영이 되었을 때 웹상에서 나오는 결과 화면은 다음과 같다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image21.PNG)
+
+만일 재대로 form 데이터를 재대로 입력하지 않고 수강신청 버튼을 누르게되면 유효하지않은 데이터 행이 들어가게 되는데 이를 방지하여한다 다음은 재대로 입력하지않고 수강신청 버튼을 누르게 됬을 때 나오는 화면이다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image22.PNG)
+
+이렇게 입력된 데이터가 올바르게 입력되었는지 확인시켜주는 검증 작업이 필요한데
+이러한 검증작업을 하는 방법을 알아보면 
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image23.PNG)
+
+Controller 에 @Valid annotation 에 의해 form 데이터 안에 내용이 제대로 입력되었는지 알려주는 
+역할을 하고 에러가 있다면 그 결과값을 BindingResult 객체의 result 에 넣어주게 된다.
+만일 에러가 있다면 ( if(result.hasErrors()) ) 다시 입력 창으로 돌아가고 그렇지않다면 데이터베이스에 입력을하고 입력이 완료된 창을 보여주는 메소드이다. 
+
+
+만일 form 데이터 안에 내용이 제대로 입력되지않아서 다시 입력창으로 돌아갔을 때 기존의 올바르게 입력했던 내용들도 전부 다 사라져 버려서 전부 다시 입력을 해야된다면 짜증이 날 것이다. 그것을 방지하기 위해 Data Buffering 이라는 것을 사용한다. 아래 화면을 보자.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image24.PNG)
+
+우선 Data Buffering을 사용하기 위해서는 기존의 HTML form을 사용 하면 안되고 spring form을 사용해야 하는데 
+<%@ taglib prefix="sf" uri="http://www.springframework.org/tags/form"%> 를 통해 라이브러리를 다운받아온다. 
