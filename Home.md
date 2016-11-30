@@ -27,7 +27,11 @@
 2.1 홈페이지에 접속한다:
 Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나타나게된다.
 각 목록별로 ${pageContext.request.contextPath}/url"로 지정해 놓았다
+
 학기별 이수 학점조회 : ${pageContext.request.contextPath}/semesterSearch
+
 구분별 학점 조회 : ${pageContext.request.contextPath}/classificationSearch
+
 수강 신청하기 : ${pageContext.request.contextPath}/enrolment
+
 수강 신청 조회 메뉴 : ${pageContext.request.contextPath}/enrolmentSearch
