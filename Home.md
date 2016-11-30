@@ -23,7 +23,7 @@
 1.4 수강 신청 조회 기능 : 수강 신청 내역을 확인 할 수 있다.
 ***
 ## 2. 프로그램 구현 및 동작 순서에 따라서 실행되는 코드설명  
-**2.1 홈페이지에 접속한다 **
+**2.1 홈페이지에 접속한다**
 
 Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나타나게된다.
 각 목록별로 ${pageContext.request.contextPath}/url"로 지정해 놓았다
@@ -40,12 +40,14 @@ Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나�
 ***
 **2.2 학기별 이수 학점 조회를 눌렀을 때**
 
-home.jsp에서 Controller의 @RequestMapping("/semesterSearch") 부분을 찾아 해당 메소드가 동작한다. 
+home.jsp에서 Controller의 @RequestMapping("/semesterSearch") 부분을 찾아 해당 메소드가 동작한다.
+
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image2.PNG)
 
 이 메소드에서는 courseService 객체에 getCurrent()를 불러서 courses 라는 Course 타입의 
 리스트에 저장하고  semesterSearch.jsp 파일에 courses 라는 이름과 courses 리스트를 model에 담아서
 보내준다.
+
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image3.PNG)
 
 courseService 객체는 CourseService클래스를 인스턴스화 한것인데 Controller
@@ -57,4 +59,5 @@ DAO에서 sqlStatement를 통해서 DataBase 에 접근하고 가져온 결과 �
 Controller 에서는 semesterSearch.jsp  파일로 이동과 함께 model 객체에
 Course 리스트를 담아 같이 보내주고 semesterSearch.jsp에서는 학년/학기별로
 이수 총학점을 보여주는데 다음은 semesterSearch.jsp코드의 일부이다.
+
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image4.PNG)
