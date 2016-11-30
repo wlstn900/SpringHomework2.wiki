@@ -130,3 +130,5 @@ home.jsp에서 Controller의 @RequestMapping("/enrolment")부분을 찾아 해�
 enrolment 메소드에서는 model 에 빈 객체를 생성해 저장하고 enrolment.jsp 에 갈 때 같이 model을 보내준다. 위의 메소드를 통하여 다음과 같은  수간신청 화면이 나타난다.
 
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image15.PNG)
+
+다음과 같이 각 항목별 데이터를 입력하고 수강신청 버튼을 누르면 입력했던 내용들이 데이터 베이스로 넘어가게 되는데 그 과정을 살펴보면  수강 신청을 눌렀을 때 action=“${pageContext.request.contextPath}/doenrolment”(아래 화면)을 통해 Controller 의 RequestMapping(“/doenrolment”) 되있는 메소드의 작업이 수행되게 된다. 
