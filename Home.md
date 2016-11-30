@@ -96,3 +96,14 @@ courseDao 객체의 getCoursesDeatil 메소드도 년도와 학기를 인자로 
 Course빈 객체에 데이터 베이스에서 가져온 내용값들을 넣어주고 Course 객체타입으로 리턴해준다.
 이런과정들을 통해 컨트롤러에서 가져온 데이터는 
 detailView.jsp 화면에 다음과 같이 학년/학기별 상세 내역이 뜨게 된다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image9.PNG)
+
+**2.3 이수 구분별 학점 조회를 눌렀을 때**
+home.jsp에서 Controller의 @RequestMapping("/classificationSearch")부분을 찾아 해당 메소드가 동작한다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image10.PNG)
+
+이 메소드를 보면 sum(총학점)을 선언하고 각 이수 구분 별 학점을 courseService 객체를 통해 가져와 더하는 동작과 grades 라는 HashMap을 만들어 각 이수 구분별로 학점을 더하는 동작이 있다. 그리고 model 객체에 grades를 grades 라는 이름으로 추가 한다음 classificationSearch.jsp에 전달한다.
+
+다음은 courseService 객체의 getGrades 메소드 이다.
