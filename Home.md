@@ -34,4 +34,5 @@ Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나�
 수강 신청하기 : ${pageContext.request.contextPath}/enrolment
 
 수강 신청 조회 메뉴 : ${pageContext.request.contextPath}/enrolmentSearch
-![![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image1.PNG)
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image1.PNG)
