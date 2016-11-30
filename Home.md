@@ -14,12 +14,12 @@
 
 1.1 학기별 이수 학점 조회 기능 : 학기별 이수학점 조회와 상세보기를 통한 학기별
                                세부 이수 과목을 보여준다.
----
+
 1.2 이수 구분별 학점 조회 기능 : “일교” ,“핵교A” ,“핵교B”, “전지”, “전선”, “전기” 
                                구분별 학점 조회를 볼 수 있다.
----
+
 1.3 수강 신청 기능 : 2017 학년도 1학기 수강 신청을 할 수 있다.
----
+
 1.4 수강 신청 조회 기능 : 수강 신청 내역을 확인 할 수 있다.
 ***
 ## 2. 프로그램 구현 및 동작 순서에 따라서 실행되는 코드설명  
@@ -41,15 +41,15 @@ Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나�
 **2.2 학기별 이수 학점 조회를 눌렀을 때**
 
 home.jsp에서 Controller의 @RequestMapping("/semesterSearch") 부분을 찾아 해당 메소드가 동작한다.
----
+
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image2.PNG)
----
+
 이 메소드에서는 courseService 객체에 getCurrent()를 불러서 courses 라는 Course 타입의 
 리스트에 저장하고  semesterSearch.jsp 파일에 courses 라는 이름과 courses 리스트를 model에 담아서
 보내준다.
----
+
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image3.PNG)
----
+
 courseService 객체는 CourseService클래스를 인스턴스화 한것인데 Controller
 (여기서는 CourseController)에서 Service(여기서는 CourseService)를 이용하고
 Service(여기서는 CourseService)에서는 DAO(여기서는 CourseDAO)를 이용하여
@@ -79,3 +79,20 @@ ex) 2012 년도 1학기 링크를 누르면
 이번에도 courseService를 이용하여 getDetail 메소드를 호출하였다.
 getDetail 메소드는 년도와 학기를 인자로 받아서 
 courseDao 객체의 getCoursesDetail 메소드를 호출한다.
+
+
+courseDao 객체의 getCoursesDeatil 메소드도 년도와 학기를 인자로 받아서
+데이터 베이스에 년도와 학기 조건문으로 데이터를 가져온다.
+다음 코드는 CourseDAO 클래스의 getCoursesDetail 메소드 내용이다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image7.PNG)
+
+전달해 줄 타입은 Integer.class 나 String.class처럼 spring에서 지정되어있지 않으므로
+내가 직접 만들어서 (CourseMapper 클래스) 리턴타입을 정해준다.
+다음은 CourseMapper 클래스이다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image8.PNG)
+
+Course빈 객체에 데이터 베이스에서 가져온 내용값들을 넣어주고 Course 객체타입으로 리턴해준다.
+이런과정들을 통해 컨트롤러에서 가져온 데이터는 
+detailView.jsp 화면에 다음과 같이 학년/학기별 상세 내역이 뜨게 된다.
