@@ -36,3 +36,7 @@ Tomcat에 의해 맨처음 home.jsp 파일이 실행되어 처음 화면이 나�
 수강 신청 조회 메뉴 : ${pageContext.request.contextPath}/enrolmentSearch
 
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image1.PNG)
+
+**2.2 학기별 이수 학점 조회를 눌렀을 때**
+home.jsp에서 Controller의 @RequestMapping("/semesterSearch") 부분을 찾아 해당 메소드가 동작한다. 
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image2.PNG)
