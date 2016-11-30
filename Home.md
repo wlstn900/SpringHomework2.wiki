@@ -189,6 +189,25 @@ Controller 에 @Valid annotation 에 의해 form 데이터 안에 내용이 제�
 
 **2.5 수강 신청 조회 메뉴를 눌렀을 때**
 
-"<a href="${pageContext.request.contextPath}/enrolmentSearch">"에 의해 Controller에 
+${pageContext.request.contextPath}/enrolmentSearch에 의해 Controller에 
 @RequestMapping(“enrolmentSearch”) 인 메소드가 동작하게 되는데 메소드는 다음과 같다.
 
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image25.PNG)
+
+위 메소드에서는 courseService 객체의 getCurrent 메소드를 이용하여 가져온 Course데이터를 courses 리스트 안에 넣고 enrolmentSearch.jsp 페이지로 갈 때 model 에 넣어주어 보내는 기능을 한다.
+
+CourseService 클래스의 getCurrent 메소드는 다음과 같다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image26.PNG)
+
+CourseService 클래스의 getCurrent 메소드에서는 CourseDAO 클래스의 getCourses() 메소드를 이용하는데
+이 메소드는 다음과 같다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image27.PNG)
+
+getCurrent 메소드에서는 데이터베이스에 모든 내용을 가져와 리턴해주는 메소드이다.
+
+이런과정을 통해 가져온 데이터를 Controller에서 model 에 담고 enrolmentSearch.jsp로 가게 되면 
+다음과 같은 결과 화면이 나오게 된다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image28.PNG)
