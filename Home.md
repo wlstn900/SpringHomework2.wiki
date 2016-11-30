@@ -178,4 +178,17 @@ Controller 에 @Valid annotation 에 의해 form 데이터 안에 내용이 제�
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image24.PNG)
 
 우선 Data Buffering을 사용하기 위해서는 기존의 HTML form을 사용 하면 안되고 spring form을 사용해야 하는데 
-<%@ taglib prefix="sf" uri="http://www.springframework.org/tags/form"%> 를 통해 라이브러리를 다운받아온다. 
+<%@ taglib prefix="sf" uri="http://www.springframework.org/tags/form"%> 를 통해 라이브러리를 다운받아온다.
+
+위 사진 맨 아래줄을 보면 <sf:errors cssClass="error" path="year"></sf:errors></td>을 볼 수 있는데,
+이것은 에러가 났을 때 각각의 입력창 아래에 무엇이 잘못 되었는지를 알려주기위해 필요하다.
+그리고 path=“이름”을 통해 이름을 갖는 속성값으로 바인딩에 사용된다.
+
+이러한 과정들을 통해 Data Binding , Data Validation , Data Buffering 이 이루어 질 수 있다.
+
+
+**2.5 수강 신청 조회 메뉴를 눌렀을 때**
+
+"<a href="${pageContext.request.contextPath}/enrolmentSearch">"에 의해 Controller에 
+@RequestMapping(“enrolmentSearch”) 인 메소드가 동작하게 되는데 메소드는 다음과 같다.
+
