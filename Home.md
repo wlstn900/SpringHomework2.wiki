@@ -61,3 +61,21 @@ Course 리스트를 담아 같이 보내주고 semesterSearch.jsp에서는 학�
 이수 총학점을 보여주는데 다음은 semesterSearch.jsp코드의 일부이다.
 
 ![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image4.PNG)
+
+다음과 같이 jstl을 사용하여 작성된 semesterSearch.jsp 페이지를 통해 결과적으로
+다음과 같이 페이지 출력이 된다. 
+테이블 안쪽 색이라던지 글자색등은 css 파일을 통해서 꾸며 주었다.
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image5.PNG)
+
+위의 사진을 보면 링크가 있는데 각 링크별로 ${pageContext.request.contextPath}/url을
+통해서 상세보기가 가능하도록 하였다.
+ex) 2012 년도 1학기 링크를 누르면
+ RequestMapping 에 의해 Controller의 다음 메소드가 실행된다
+
+![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image6.PNG)
+
+위의 메소드는 2012 년 1학기 만을 보여주는 메소드이다. 
+이번에도 courseService를 이용하여 getDetail 메소드를 호출하였다.
+getDetail 메소드는 년도와 학기를 인자로 받아서 
+courseDao 객체의 getCoursesDetail 메소드를 호출한다.
